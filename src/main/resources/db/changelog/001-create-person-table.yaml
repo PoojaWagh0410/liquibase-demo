@@ -1,0 +1,58 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: pooja
+      changes:
+        - createTable:
+            tableName: person
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: VARCHAR(100)
+              - column:
+                  name: last_name
+                  type: VARCHAR(100)
+      rollback:
+        - dropTable:
+            tableName: person
+
+
+  - changeSet:
+      id: 2
+      author: pooja
+      changes:
+        - addColumn:
+            tableName: person
+            columns:
+              - column:
+                  name: email_id
+                  type: VARCHAR(150)
+      rollback:
+        - dropColumn:
+            tableName: person
+            columnName: email_id
+
+  - changeSet:
+      id: 3
+      author: pooja
+      changes:
+        - sql:
+            dbms: mysql
+            splitStatements: false
+            sql: |
+              ALTER TABLE person 
+              MODIFY id BIGINT AUTO_INCREMENT;
+      rollback:
+        - sql:
+            dbms: mysql
+            splitStatements: false
+            sql: |
+              ALTER TABLE person 
+              MODIFY id BIGINT;
+  
